@@ -14,6 +14,11 @@ fi
 docker run -d \
 	--name aciddraw \
 	--restart unless-stopped \
+	--cap-drop ALL \
+	--security-opt no-new-privileges \
+	--read-only \
+	--tmpfs /tmp \
+	--tmpfs /home/app:uid=10103,gid=10103 \
 	-p ${DRAW_BIND:-127.0.0.1}:20010:20010 \
 	-e DRAW_PROXIES=${DRAW_PROXIES:-1} \
 	-e DRAW_ADMINS=${DRAW_ADMINS:-} \
